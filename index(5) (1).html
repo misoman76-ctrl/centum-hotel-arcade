@@ -1,0 +1,536 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>센텀호텔 상가번영회</title>
+<meta name="description" content="센텀호텔 지하 1층~4층 상가 점포 안내">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style id="appcss">/* Layout: dark lobby-style hero (gold on espresso) over light content sheets; gold segmented floor tabs; fixed bottom nav; admin screens share the same tokens. */
+:root{
+  --ink:#17110c; --ink2:#2a2018; --gold:#b9904f; --gold2:#dcc08c; --on-dark:#f3ece0; --on-dark-mute:#c9baa3;
+  --bg:#f6f2ea; --card:#fffdf8; --line:#e5dac8; --fg:#251c14; --muted:#74644f; --chip:#efe6d6; --accent-ink:#85601f;
+  --danger:#b3392b; --ok:#2f7a4b;
+  --serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#120d09; --card:#1e1711; --line:#3b2f23; --fg:#f2eadd; --muted:#bcab94; --chip:#2c2218; --accent-ink:#dcc08c;
+  --danger:#ff8c7a; --ok:#7bd49b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#120d09; --card:#1e1711; --line:#3b2f23; --fg:#f2eadd; --muted:#bcab94; --chip:#2c2218; --accent-ink:#dcc08c;
+  --danger:#ff8c7a; --ok:#7bd49b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+svg{display:block}
+
+/* hero */
+.hero{color:var(--on-dark);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:26px;
+  background:
+   radial-gradient(90% 55% at 82% 0%,rgba(220,192,140,.38),transparent 62%),
+   radial-gradient(70% 50% at 8% 38%,rgba(150,100,50,.40),transparent 66%),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),
+   linear-gradient(180deg,#2d2218 0%,#17110c 70%,#120d09 100%)}
+.hero.mini{padding-bottom:58px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+.brandsm{font:600 13px var(--serif);letter-spacing:.14em;color:var(--on-dark)}
+.ib{width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:var(--on-dark);cursor:pointer;border-radius:50%;margin-left:-8px}
+.barmid{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.lang{display:flex;border:1px solid rgba(220,192,140,.55);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--on-dark);padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold2);color:var(--ink)}
+.eyebrow{margin-top:26px;font-size:14px;color:var(--on-dark-mute);max-width:22em}
+.logo{margin-top:14px;font:600 clamp(40px,12.5vw,58px)/1 var(--serif);letter-spacing:.04em;color:var(--gold2);text-transform:uppercase}
+.sub{margin-top:12px;font-size:22px;font-weight:700;letter-spacing:.02em}
+.rule{width:100%;height:1px;background:linear-gradient(90deg,rgba(220,192,140,.7),transparent);margin:16px 0}
+.tag{font-size:15px;color:var(--on-dark)}
+.floortabs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin-top:22px;border:1px solid rgba(220,192,140,.5);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.28)}
+.ft{display:flex;flex-direction:column;align-items:center;padding:9px 2px;border-left:1px solid rgba(220,192,140,.25);min-width:0}
+.ft:first-child{border-left:0}
+.ft b{font:600 18px var(--serif);letter-spacing:.03em}
+.ft small{font-size:11px;color:var(--on-dark-mute);white-space:nowrap}
+.ft.on{background:linear-gradient(180deg,#c9a468,#a97d3d);color:#1b130c}
+.ft.on small{color:#2a1d10}
+.search{margin-top:16px;display:flex;background:#fffaf1;border-radius:999px;padding:4px 6px 4px 18px;align-items:center;gap:8px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;padding:10px 0;color:#241a11}
+.search input::placeholder{color:#7d6c58}
+.search input:focus-visible{outline:0}
+.search:focus-within{box-shadow:0 0 0 3px var(--gold2)}
+.search button{border:0;background:transparent;color:#5b4630;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 6px 14px;border-radius:12px;border:1px solid rgba(220,192,140,.35);
+  background:linear-gradient(150deg,rgba(120,84,46,.55),rgba(28,20,14,.9));text-align:center;color:var(--on-dark);min-width:0}
+.tile svg{color:var(--gold2)}
+.tile b{font-size:15px;font-weight:700}
+.tile small{font:500 10px var(--serif);letter-spacing:.14em;color:var(--on-dark-mute);text-transform:uppercase}
+.tile.on{border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2)}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:18px 18px;border-radius:12px;border:1px solid rgba(220,192,140,.35);
+  background:linear-gradient(100deg,rgba(185,144,79,.5),rgba(23,17,12,.95) 70%);color:var(--on-dark)}
+.banner span{font-weight:500;line-height:1.35}
+.banner em{display:block;font:600 12px var(--serif);letter-spacing:.14em;color:var(--gold2);font-style:normal;margin-top:6px}
+.banner i{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold2);flex:none}
+
+/* list pages */
+.big{margin-top:20px;font:600 76px/1 var(--serif);color:var(--gold2);text-align:center}
+.cap{text-align:center;font:500 13px var(--serif);letter-spacing:.3em;color:var(--on-dark-mute);margin-top:4px}
+.ttl{text-align:center;font-size:20px;font-weight:700;margin-top:6px}
+.lead{text-align:center;font-size:13.5px;color:var(--on-dark-mute);margin-top:8px}
+.hicon{display:flex;justify-content:center;margin-top:18px;color:var(--gold2)}
+.sheet{margin-top:-30px;position:relative}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 8px 24px rgba(20,12,4,.14)}
+.ftabs{display:flex;gap:4px;overflow-x:auto;padding:2px;background:var(--chip);border-radius:999px;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs a{flex:1 0 auto;text-align:center;padding:7px 14px;border-radius:999px;font:600 15px var(--serif);letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+.ftabs a.on{background:linear-gradient(180deg,#c9a468,#a97d3d);color:#1b130c}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 2px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:5px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--muted);background:var(--card)}
+.chips a.on{background:var(--ink2);border-color:var(--ink2);color:var(--gold2)}
+.sbox{display:flex;align-items:center;gap:8px;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;padding:10px 0;color:var(--fg)}
+.sbox input:focus-visible{outline:0}
+.sbox:focus-within{border-color:var(--gold)}
+.count{margin:18px 0 10px;font-size:13.5px;color:var(--muted)}
+.cards{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.card{display:grid;grid-template-columns:68px minmax(0,1fr) 20px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 10px}
+.thumb{width:68px;height:68px;border-radius:10px;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(145deg,#6a4a27,#1d140d);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:8px 0 4px}
+.aimg{width:150px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.cbody{min-width:0}
+.cbody b{display:block;font-size:16px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.cbody p{font-size:13px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg{font-size:12px;font-weight:500;padding:1px 9px;border-radius:5px;background:var(--chip);color:var(--accent-ink)}
+.chev{color:var(--muted)}
+.empty{padding:26px 4px;color:var(--muted);text-align:center}
+
+/* floors & detail */
+.frow{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px}
+.frow .fn{font:600 30px/1 var(--serif);color:var(--accent-ink);text-align:center}
+.frow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dname{margin-top:22px;font-size:26px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.dtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dtags .tg{background:rgba(220,192,140,.18);color:var(--gold2)}
+.rows{margin:0;padding:0;display:grid;gap:0}
+.rows div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:12px 2px;border-top:1px solid var(--line)}
+.rows div:first-child{border-top:0}
+.rows dt{color:var(--muted);font-size:13.5px}
+.rows dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.intro{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--fg);white-space:pre-line}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#c9a468,#a97d3d);color:#1b130c;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--accent-ink)}
+.btn.danger{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* footer + bottom nav */
+.foot{padding-block:28px 12px;color:var(--muted);font-size:13px;text-align:center;display:grid;gap:4px}
+.foot b{color:var(--fg);font-size:14px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+.home .foot{color:var(--on-dark-mute)}
+.home .foot b{color:var(--on-dark)}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--ink);border-top:1px solid rgba(220,192,140,.3);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+.bottom nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;color:var(--on-dark-mute);font-size:11.5px}
+.bottom a.on{color:var(--gold2);font-weight:700}
+body.is-home{background:var(--ink)}
+.homebg{background:linear-gradient(180deg,#120d09,#0e0a07);color:var(--on-dark)}
+
+/* admin */
+.adm{padding-block:18px 120px}
+.adm h2{font-size:16px;font-weight:800;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+.adm h2 small{font-weight:500;color:var(--muted)}
+.note{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--fg)}
+.login{max-width:380px;margin:40px auto;display:grid;gap:12px}
+.login h1{font-size:22px}
+.field{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;background:var(--card);color:var(--fg)}
+.field textarea{min-height:68px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fgrid .wide{grid-column:1/-1}
+.arow{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.arow-h{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:transparent;padding:11px 12px;text-align:left;cursor:pointer}
+.arow-h b{font:600 17px var(--serif);color:var(--accent-ink)}
+.arow-h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow-h i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.aform{padding:4px 12px 14px;border-top:1px solid var(--line);display:grid;gap:10px}
+.aform .fgrid{margin-top:8px}
+.msg{min-height:20px;font-size:13.5px;color:var(--danger)}
+.msg.ok{color:var(--ok)}
+.qrbox{width:220px;max-width:100%;background:#fff;padding:8px;border-radius:8px;border:1px solid var(--line);margin:12px 0}
+.qrbox svg{width:100%;height:auto}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--on-dark);z-index:30;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.savebar div{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.savebar span{font-size:13.5px;min-width:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--on-dark);padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;max-width:calc(100% - 32px);border:1px solid var(--gold)}
+.toast[hidden]{display:none}
+@media (max-width:380px){.tiles{gap:8px}.fgrid{grid-template-columns:1fr}.rows div{grid-template-columns:70px minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card,.tile,.btn{transition:transform .12s,border-color .12s}.card:active,.tile:active{transform:scale(.985)}}
+</style></head><body><div id="app"></div><div class="toast" id="toast" hidden role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="application/json" id="data">{"v":1,"siteUrl":"https://misoman76-ctrl.github.io/centum-hotel-arcade/","updated":"2026.12.02","admin":{"salt":"f46f15ba5c374199e6fbe985bbcb2e5b","hash":"63d402c1d4f4463e166cc4f23b4e73f4bc84b8b3db1dce2ab226da2e6ad11089","iter":100000},"stores":[{"id":"s401","ko":"센텀호텔 웨딩","en":"Centum Hotel Wedding","f":"4F","u":"401","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s402","ko":"센텀호텔 카카오터리","en":"Centum Hotel Kakaotori","f":"4F","u":"402","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s301","ko":"요가 V&A","en":"Yoga V&A","f":"3F","u":"301 / 302","c":"service","h":"","p":"","dk":"","de":""},{"id":"s303","ko":"한율한방신경정신과한의원","en":"Hanyul Oriental Neuropsychiatry Clinic","f":"3F","u":"303","c":"medical","h":"","p":"","dk":"","de":""},{"id":"s305","ko":"아르뮤 헤어살롱","en":"Armu Hair Salon","f":"3F","u":"305","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s307","ko":"무결","en":"","f":"3F","u":"307","c":"service","h":"","p":"","dk":"","de":""},{"id":"s308","ko":"송정하 필라테스","en":"Songjeongha Pilates","f":"3F","u":"308","c":"service","h":"","p":"","dk":"","de":""},{"id":"s310","ko":"터치벨라","en":"Touch Bella","f":"3F","u":"310 / 311","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s312","ko":"김우정 스튜디오","en":"Kim Woojeong Studio","f":"3F","u":"312","c":"service","h":"","p":"","dk":"","de":""},{"id":"s313","ko":"살롱드 헤어&메이크업","en":"Salon de Hair & Makeup","f":"3F","u":"313","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s314","ko":"아나운서가 말하는 발성센터","en":"Announcer Voice Center","f":"3F","u":"314","c":"service","h":"","p":"","dk":"","de":""},{"id":"s315a","ko":"해운대 윤상 철학원","en":"","f":"3F","u":"315","c":"service","h":"","p":"","dk":"","de":""},{"id":"s315b","ko":"워터테라피&정규필코스메틱","en":"","f":"3F","u":"315","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s316","ko":"아오모리","en":"","f":"3F","u":"316 / 317","c":"service","h":"","p":"","dk":"","de":""},{"id":"s318","ko":"엘림인미원","en":"","f":"3F","u":"318","c":"service","h":"","p":"","dk":"","de":""},{"id":"s319","ko":"손스튜디오","en":"Son Studio","f":"3F","u":"319","c":"service","h":"","p":"","dk":"","de":""},{"id":"s320","ko":"위드피아노","en":"With Piano","f":"3F","u":"320 / 321","c":"service","h":"","p":"","dk":"","de":""},{"id":"s322","ko":"세무법인 금진","en":"Geumjin Tax Corporation","f":"3F","u":"322","c":"service","h":"","p":"","dk":"","de":""},{"id":"s201","ko":"생기한의원","en":"Saenggi Oriental Clinic","f":"2F","u":"201","c":"medical","h":"","p":"","dk":"","de":""},{"id":"s202","ko":"이번네이처","en":"","f":"2F","u":"202-1","c":"service","h":"","p":"","dk":"","de":""},{"id":"s203","ko":"라파엘느의원","en":"","f":"2F","u":"203","c":"medical","h":"","p":"","dk":"","de":""},{"id":"s2031","ko":"부강강치과","en":"","f":"2F","u":"203-1","c":"medical","h":"","p":"","dk":"","de":""},{"id":"s204","ko":"디알공이(D1O2)","en":"D1O2","f":"2F","u":"204-1","c":"service","h":"","p":"","dk":"","de":""},{"id":"s207","ko":"부산 예치과","en":"Busan Ye Dental Clinic","f":"2F","u":"207-4","c":"medical","h":"","p":"","dk":"","de":""},{"id":"s211","ko":"지오엠안경","en":"","f":"2F","u":"211","c":"shop","h":"","p":"","dk":"","de":""},{"id":"s101","ko":"커피빈","en":"Coffee Bean","f":"1F","u":"101","c":"cafe","h":"","p":"","dk":"","de":""},{"id":"s1021","ko":"GS25 편의점","en":"GS25 Convenience Store","f":"1F","u":"102-1","c":"shop","h":"","p":"","dk":"","de":""},{"id":"s1022","ko":"달리는커피","en":"Running Coffee","f":"1F","u":"102-2","c":"cafe","h":"","p":"","dk":"","de":""},{"id":"s1023","ko":"카츠멘숀 10","en":"Katsu Mansion 10","f":"1F","u":"102-3","c":"food","h":"","p":"","dk":"","de":""},{"id":"s1031","ko":"하버토이 인형뽑기방","en":"Harbor Toy Claw Machines","f":"1F","u":"103-1","c":"service","h":"","p":"","dk":"","de":""},{"id":"s1032","ko":"CU 편의점","en":"CU Convenience Store","f":"1F","u":"103-2","c":"shop","h":"","p":"","dk":"","de":""},{"id":"s105","ko":"우기삼춘카세","en":"","f":"1F","u":"105","c":"food","h":"","p":"","dk":"","de":""},{"id":"s106","ko":"풍43 (마사지)","en":"Pung 43 (Massage)","f":"1F","u":"106-1","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"s107","ko":"해담소곱창순대국","en":"","f":"1F","u":"107","c":"food","h":"","p":"","dk":"","de":""},{"id":"s109","ko":"에코라비 헤어앤스파","en":"Ecolabi Hair & Spa","f":"1F","u":"109","c":"beauty","h":"","p":"","dk":"","de":""},{"id":"sb1","ko":"GDR아카데미 골프존","en":"GDR Academy Golfzon","f":"B1","u":"9999","c":"service","h":"","p":"","dk":"","de":""},{"id":"sf21","ko":"(주)에프지인더스트리","en":"FG Industry","f":"21F","u":"2106","c":"service","h":"","p":"","dk":"","de":""}]}</script><script id="appjs">(function(){
+'use strict';
+var HEAD="<title>센텀호텔 상가번영회<\/title>\n<meta name=\"description\" content=\"센텀호텔 지하 1층~4층 상가 점포 안내\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap\">\n", LIB="<script src=\"https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js\"><\/script>\n", RESET=":root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}";
+var state=JSON.parse(document.getElementById('data').textContent);
+var baseJson=JSON.stringify(state);
+var draft=null, editing=null, confirmDel=null, unlocked=false, lang='ko', q='', toastT=0;
+try{ if(sessionStorage.getItem('cm-unlock')==='1')unlocked=true; var sl=localStorage.getItem('cm-lang'); if(sl==='en'||sl==='ko')lang=sl; }catch(e){}
+var app=document.getElementById('app');
+
+function svg(p){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+var I={
+ back:svg('<path d="M15 5l-7 7 7 7"/>'),
+ chev:svg('<path d="M9 5l7 7-7 7"/>'),
+ search:svg('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),
+ home:svg('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'),
+ floors:svg('<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M4 14h16"/>'),
+ cats:svg('<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>'),
+ list:svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+ food:svg('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 4.5-3 7h3v11"/>'),
+ cafe:svg('<path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10h2a2 2 0 0 1 0 4h-2M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>'),
+ beauty:svg('<path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9zM12 12c3-1 6-.5 8-3-1 4-4 6-8 6M12 12c-3-1-6-.5-8-3 1 4 4 6 8 6M8 20h8"/>'),
+ shop:svg('<path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/>'),
+ medical:svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+ service:svg('<path d="M4 17h16a8 8 0 0 0-16 0zM12 6V4M3 20h18"/>')
+};
+var CATS=[
+ {id:'food',ko:'음식점',en:'Restaurants',sub:'RESTAURANT'},
+ {id:'cafe',ko:'카페',en:'Café',sub:'CAFE'},
+ {id:'beauty',ko:'뷰티',en:'Beauty',sub:'BEAUTY'},
+ {id:'shop',ko:'쇼핑',en:'Shopping',sub:'SHOPPING'},
+ {id:'medical',ko:'의료',en:'Medical',sub:'MEDICAL'},
+ {id:'service',ko:'서비스',en:'Services',sub:'SERVICE'}
+];
+var T={
+ ko:{eyebrow:'센텀호텔에서 더 특별한 시간을 만나보세요.',sub:'센텀호텔 상가번영회',tag:'호텔 안에서 만나는 쇼핑·맛집·뷰티·생활편의',
+  ph:'무엇을 찾으세요? 점포명, 호실',bannerA:'호텔 안의 모든 점포를',bannerB:'한곳에서',all:'전체',shops:function(n){return n+'개 점포'},
+  home:'홈',byfloor:'층별',bycat:'업종별',allshops:'전체 점포',allsub:'ALL SHOPS',floorsT:'층별 안내',floorsS:'FLOORS',catsT:'업종별 안내',catsS:'CATEGORIES',
+  loc:'위치',hours:'영업시간',phone:'전화',copy:'번호 복사',copied:'복사했습니다',tolist:'이 층 점포 보기',admin:'관리자',updated:'최종 수정',
+  none:'조건에 맞는 점포가 없습니다.',nf:'점포를 찾을 수 없습니다.',unit:function(u){return u+'호'},floorLead:function(n){return '이 층에 '+n+'개 점포가 있습니다'},
+  addr:'부산 해운대',back:'뒤로'},
+ en:{eyebrow:'Make your stay at Centum Hotel even better.',sub:'Centum Hotel Shopping Association',tag:'Dining, shopping, beauty and daily needs inside the hotel',
+  ph:'Search shop name or unit',bannerA:'Every shop in the hotel,',bannerB:'in one place',all:'All',shops:function(n){return n+(n===1?' shop':' shops')},
+  home:'Home',byfloor:'Floors',bycat:'Categories',allshops:'All shops',allsub:'ALL SHOPS',floorsT:'Floor guide',floorsS:'FLOORS',catsT:'Categories',catsS:'CATEGORIES',
+  loc:'Location',hours:'Hours',phone:'Phone',copy:'Copy number',copied:'Copied',tolist:'Shops on this floor',admin:'Admin',updated:'Last updated',
+  none:'No shops match your search.',nf:'Shop not found.',unit:function(u){return 'Unit '+u},floorLead:function(n){return n+(n===1?' shop':' shops')+' on this floor'},
+  addr:'Haeundae, Busan',back:'Back'}
+};
+var EN_FLOOR={B2:'BASEMENT 2',B1:'BASEMENT 1','1F':'FIRST FLOOR','2F':'SECOND FLOOR','3F':'THIRD FLOOR','4F':'FOURTH FLOOR'};
+
+function t(){return T[lang];}
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rank(f){var m=/^B(\d+)$/.exec(f);if(m)return -parseInt(m[1],10);return parseInt(f,10)||0;}
+function flab(f){if(lang==='en')return f;var m=/^B(\d+)$/.exec(f);return m?'지하'+m[1]+'층':(parseInt(f,10)||f)+'층';}
+function catOf(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return CATS[5];}
+function sname(s){return lang==='en'&&s.en?s.en:s.ko;}
+function loc(s){return lang==='en'?s.f+' · '+t().unit(s.u):flab(s.f)+' '+t().unit(s.u);}
+function sortStores(L){return L.slice().sort(function(a,b){var d=rank(a.f)-rank(b.f);return d||String(a.u).localeCompare(String(b.u),'ko',{numeric:true});});}
+function floorsPresent(){var m={};state.stores.forEach(function(s){m[s.f]=1;});return Object.keys(m).sort(function(a,b){return rank(a)-rank(b);});}
+function byId(id){for(var i=0;i<state.stores.length;i++)if(state.stores[i].id===id)return state.stores[i];return null;}
+function hashFor(f,c){return f&&c?'#f-'+f+'-c-'+c:f?'#f-'+f:c?'#c-'+c:'#all';}
+function parse(){
+  var hs=(location.hash||'').replace(/^#/,'');
+  if(!hs||hs==='home')return {n:'home'};
+  if(hs==='floors'||hs==='cats'||hs==='admin')return {n:hs};
+  if(hs==='all')return {n:'list',f:'',c:''};
+  var m=/^s-([A-Za-z0-9_]+)$/.exec(hs);if(m)return {n:'store',id:m[1]};
+  m=/^f-([A-Za-z0-9]+)(?:-c-([a-z]+))?$/.exec(hs);if(m)return {n:'list',f:m[1],c:m[2]||''};
+  m=/^c-([a-z]+)$/.exec(hs);if(m)return {n:'list',f:'',c:m[1]};
+  return {n:'home'};
+}
+
+/* ---------- shared pieces ---------- */
+function bar(back){
+  return '<div class="bar">'+(back?'<button class="ib" type="button" data-act="back" aria-label="'+h(t().back)+'">'+I.back+'</button>':'')+
+   '<span class="brandsm">CENTUM HOTEL MALL</span>'+
+   '<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="'+(lang==='ko')+'">KO</button><button type="button" data-lang="en" aria-pressed="'+(lang==='en')+'">EN</button></div></div>';
+}
+function foot(){
+  return '<footer class="foot wrap"><b>'+h(t().sub)+'</b><span>'+h(t().addr)+'</span><span>'+h(t().updated)+' '+h(state.updated||'')+'</span><a href="#admin">'+h(t().admin)+'</a></footer>';
+}
+function nav(r){
+  var on=r.n==='list'?(r.f?'floors':r.c?'cats':'all'):r.n==='store'?'all':r.n;
+  function it(k,href,ic,lb){return '<a href="'+href+'"'+(on===k?' class="on" aria-current="page"':'')+'>'+I[ic]+'<span>'+h(lb)+'</span></a>';}
+  return '<div class="bottom"><nav aria-label="menu">'+it('home','#home','home',t().home)+it('floors','#floors','floors',t().byfloor)+it('cats','#cats','cats',t().bycat)+it('all','#all','list',t().allshops)+'</nav></div>';
+}
+function tiles(sel){
+  return CATS.map(function(c){return '<a class="tile'+(sel===c.id?' on':'')+'" href="#c-'+c.id+'">'+I[c.id]+'<b>'+h(c[lang])+'</b><small>'+h(c.sub)+'</small></a>';}).join('');
+}
+function card(s){
+  var c=catOf(s.c);
+  return '<li><a class="card" href="#s-'+h(s.id)+'"><span class="thumb">'+(s.img?'<img src="'+h(s.img)+'" alt="" loading="lazy">':I[c.id])+'</span><span class="cbody"><b>'+h(sname(s))+'</b>'+
+    '<span class="tags"><span class="tg">'+h(c[lang])+'</span><span class="tg">'+h(loc(s))+'</span></span></span><span class="chev">'+I.chev+'</span></a></li>';
+}
+function filtered(r){
+  var ql=q.trim().toLowerCase();
+  return sortStores(state.stores.filter(function(s){
+    if(r.f&&s.f!==r.f)return false;
+    if(r.c&&s.c!==r.c)return false;
+    if(ql&&(s.ko+' '+(s.en||'')+' '+s.u).toLowerCase().indexOf(ql)<0)return false;
+    return true;
+  }));
+}
+function results(r){
+  var L=filtered(r);
+  return '<p class="count" aria-live="polite">'+h(t().shops(L.length))+'</p>'+(L.length?'<ul class="cards">'+L.map(card).join('')+'</ul>':'<p class="empty">'+h(t().none)+'</p>');
+}
+
+/* ---------- pages ---------- */
+function pHome(){
+  var fl=floorsPresent();
+  return '<div class="home homebg"><section class="hero wrap-bg"><div class="wrap">'+bar(false)+
+   '<p class="eyebrow">'+h(t().eyebrow)+'</p><h1 class="logo">Centum<br>Hotel Mall</h1><p class="sub">'+h(t().sub)+'</p><div class="rule"></div><p class="tag">'+h(t().tag)+'</p>'+
+   '<nav class="floortabs" style="--n:'+fl.length+'" aria-label="'+h(t().byfloor)+'">'+fl.map(function(f){return '<a class="ft" href="#f-'+h(f)+'"><b>'+h(f)+'</b><small>'+h(flab(f))+'</small></a>';}).join('')+'</nav>'+
+   '<form class="search" id="homesearch" role="search"><input id="hq" type="search" autocomplete="off" placeholder="'+h(t().ph)+'" aria-label="'+h(t().ph)+'"><button type="submit" aria-label="search">'+I.search+'</button></form>'+
+   '<div class="tiles">'+tiles('')+'</div>'+
+   '<a class="banner" href="#all"><span>'+h(t().bannerA)+'<br>'+h(t().bannerB)+'<em>CENTUM HOTEL MALL · '+h(t().shops(state.stores.length))+'</em></span><i>'+I.chev+'</i></a>'+
+   '</div></section>'+foot()+'</div>'+nav({n:'home'});
+}
+function miniHero(inner){return '<section class="hero mini"><div class="wrap">'+bar(true)+inner+'</div></section>';}
+function pList(r){
+  var fl=floorsPresent(), inner;
+  if(r.f){
+    var n=state.stores.filter(function(s){return s.f===r.f;}).length;
+    inner='<div class="big">'+h(r.f)+'</div><p class="cap">'+h(EN_FLOOR[r.f]||('FLOOR '+parseInt(r.f,10)))+'</p><p class="ttl">'+h(lang==='en'?'Floor guide':flab(r.f)+' 안내')+'</p><p class="lead">'+h(t().floorLead(n))+'</p>';
+  }else if(r.c){
+    var c=catOf(r.c);
+    inner='<div class="hicon">'+I[c.id].replace('width="24" height="24"','width="44" height="44"')+'</div><p class="cap">'+h(c.sub)+'</p><p class="ttl">'+h(c[lang])+'</p>';
+  }else{
+    inner='<p class="cap" style="margin-top:28px">'+h(t().allsub)+'</p><p class="ttl">'+h(t().allshops)+'</p><p class="lead">'+h(t().shops(state.stores.length))+'</p>';
+  }
+  var ftabs='<nav class="ftabs" aria-label="'+h(t().byfloor)+'"><a href="'+hashFor('',r.c)+'"'+(!r.f?' class="on"':'')+'>'+h(t().all)+'</a>'+
+    fl.map(function(f){return '<a href="'+hashFor(f,r.c)+'"'+(r.f===f?' class="on"':'')+'>'+h(f)+'</a>';}).join('')+'</nav>';
+  var chips='<div class="chips"><a href="'+hashFor(r.f,'')+'"'+(!r.c?' class="on"':'')+'>'+h(t().all)+'</a>'+
+    CATS.map(function(c){return '<a href="'+hashFor(r.f,c.id)+'"'+(r.c===c.id?' class="on"':'')+'>'+h(c[lang])+'</a>';}).join('')+'</div>';
+  var sb='<div class="sbox">'+I.search.replace('width="24" height="24"','width="18" height="18"')+'<input id="lq" type="search" autocomplete="off" value="'+h(q)+'" placeholder="'+h(t().ph)+'" aria-label="'+h(t().ph)+'"></div>';
+  return miniHero(inner)+'<main class="sheet wrap"><div class="panel">'+ftabs+chips+sb+'</div><div id="results">'+results(r)+'</div></main>'+foot()+nav(r);
+}
+function pFloors(){
+  var fl=floorsPresent().slice().reverse();
+  var rows=fl.map(function(f){
+    var L=sortStores(state.stores.filter(function(s){return s.f===f;}));
+    return '<li><a class="frow" href="#f-'+h(f)+'"><span class="fn">'+h(f)+'</span><span><b>'+h(flab(f))+' · '+h(t().shops(L.length))+'</b><small>'+h(L.map(sname).join(', '))+'</small></span><span class="chev">'+I.chev+'</span></a></li>';
+  }).join('');
+  return miniHero('<p class="cap" style="margin-top:28px">'+h(t().floorsS)+'</p><p class="ttl">'+h(t().floorsT)+'</p>')+'<main class="sheet wrap"><ul class="cards" style="margin-top:0">'+rows+'</ul></main>'+foot()+nav({n:'floors'});
+}
+function pCats(){
+  return miniHero('<p class="cap" style="margin-top:28px">'+h(t().catsS)+'</p><p class="ttl">'+h(t().catsT)+'</p>')+
+   '<main class="sheet wrap"><div class="panel" style="background:var(--ink);border-color:var(--ink)"><div class="tiles" style="margin-top:0">'+tiles('')+'</div></div></main>'+foot()+nav({n:'cats'});
+}
+function pStore(id){
+  var s=byId(id);
+  if(!s)return miniHero('<p class="ttl" style="margin-top:36px">'+h(t().nf)+'</p>')+foot()+nav({n:'list',f:'',c:''});
+  var c=catOf(s.c), intro=lang==='en'?(s.de||s.dk):(s.dk||s.de), rows='';
+  rows+='<div><dt>'+h(t().loc)+'</dt><dd>'+h(loc(s))+'</dd></div>';
+  if(s.h)rows+='<div><dt>'+h(t().hours)+'</dt><dd>'+h(s.h)+'</dd></div>';
+  if(s.p)rows+='<div><dt>'+h(t().phone)+'</dt><dd>'+h(s.p)+'</dd></div>';
+  var btns='<div class="btns">'+(s.p?'<button class="btn" type="button" data-act="copy" data-v="'+h(s.p)+'">'+h(t().copy)+'</button>':'')+'<a class="btn ghost" href="#f-'+h(s.f)+'">'+h(t().tolist)+'</a></div>';
+  return miniHero('<div class="dname">'+h(sname(s))+'</div><div class="dtags"><span class="tg">'+h(c[lang])+'</span><span class="tg">'+h(loc(s))+'</span></div>')+
+   '<main class="sheet wrap"><div class="panel" style="padding:8px 16px 16px">'+(s.img?'<img class="dimg" src="'+h(s.img)+'" alt="'+h(sname(s))+'">':'')+'<dl class="rows">'+rows+'</dl>'+(intro?'<p class="intro">'+h(intro)+'</p>':'')+btns+'</div></main>'+foot()+nav({n:'store'});
+}
+
+/* ---------- admin ---------- */
+var FLOOR_OPTS=(function(){var a=['B3','B2','B1'];for(var i=1;i<=30;i++)a.push(i+'F');return a;})();
+function pAdmin(){
+  if(!unlocked){
+    return '<header class="hero mini" style="padding-bottom:20px"><div class="wrap">'+bar(true)+'</div></header><main class="wrap"><form class="login" id="loginform"><h1>관리자 로그인</h1>'+
+      '<p style="color:var(--muted);font-size:14px">점포 정보를 수정하려면 관리자 비밀번호를 입력하세요.</p>'+
+      '<label class="field">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>'+
+      '<p class="msg" id="loginmsg" role="alert"></p><button class="btn" type="submit">확인</button></form></main>';
+  }
+  if(!draft)draft=JSON.parse(baseJson);
+  var rows=sortStores(draft.stores).map(function(s){
+    var open=editing===s.id;
+    return '<div class="arow"><button class="arow-h" type="button" data-act="edit" data-id="'+h(s.id)+'" aria-expanded="'+open+'"><b>'+h(s.f)+'</b><span>'+h(s.u)+' · '+h(s.ko)+'</span><i>'+(open?'닫기':'편집')+'</i></button>'+(open?form(s):'')+'</div>';
+  }).join('');
+  return '<header class="hero mini" style="padding-bottom:20px"><div class="wrap">'+bar(true)+'<p class="ttl" style="text-align:left;margin-top:16px">관리자</p></div></header>'+
+   '<main class="wrap adm"><p class="note">수정을 마치면 아래 <b>수정본 파일 받기</b>를 눌러 새 index.html을 내려받고, 호스팅에 올린 기존 index.html을 그 파일로 교체하세요. 교체해야 모든 방문자에게 반영됩니다.</p>'+
+   '<h2>점포 관리 <small>'+draft.stores.length+'곳</small></h2>'+rows+
+   '<div class="btns"><button class="btn" type="button" data-act="add">+ 점포 추가</button><button class="btn ghost" type="button" data-act="lock">관리자 잠금</button></div>'+
+   '<h2>비밀번호 변경</h2><div class="fgrid"><label class="field">새 비밀번호 (8자 이상)<input id="np1" type="password" autocomplete="new-password"></label><label class="field">새 비밀번호 확인<input id="np2" type="password" autocomplete="new-password"></label></div>'+
+   '<p class="msg" id="pwmsg" role="status"></p><button class="btn ghost" type="button" data-act="setpw">비밀번호 변경 적용</button>'+
+   '<h2>QR코드</h2><label class="field">홈페이지 주소<input id="siteurl" type="url" data-site="1" value="'+h(draft.siteUrl||'')+'" placeholder="https://"></label>'+
+   '<div class="qrbox" id="qrbox"></div><p class="msg" id="qrmsg" role="status"></p><div class="btns" style="margin-top:0"><button class="btn ghost" type="button" data-act="qrsvg">SVG 저장</button><button class="btn ghost" type="button" data-act="qrpng">PNG 저장</button></div>'+
+   '</main><div class="savebar"><div><span id="savetxt"></span><button class="btn" type="button" id="savebtn" data-act="save">수정본 파일 받기</button></div></div>';
+}
+function opt(v,l,sel){return '<option value="'+h(v)+'"'+(sel?' selected':'')+'>'+h(l)+'</option>';}
+function form(s){
+  var fo=FLOOR_OPTS.slice(); if(fo.indexOf(s.f)<0)fo.push(s.f);
+  function f(k,label,type,wide){return '<label class="field'+(wide?' wide':'')+'">'+label+'<input data-k="'+k+'" data-id="'+h(s.id)+'" type="'+(type||'text')+'" value="'+h(s[k]||'')+'"></label>';}
+  return '<div class="aform"><div class="fgrid">'+f('ko','상호 (한글)','text',true)+f('en','상호 (영문)','text',true)+
+   '<label class="field">층<select data-k="f" data-id="'+h(s.id)+'">'+fo.map(function(x){return opt(x,x,x===s.f);}).join('')+'</select></label>'+f('u','호실')+
+   '<label class="field wide">업종<select data-k="c" data-id="'+h(s.id)+'">'+CATS.map(function(c){return opt(c.id,c.ko,c.id===s.c);}).join('')+'</select></label>'+
+   f('h','영업시간 (예: 10:00–22:00)')+f('p','전화번호','tel')+
+   '<label class="field wide">소개 (한글)<textarea data-k="dk" data-id="'+h(s.id)+'">'+h(s.dk||'')+'</textarea></label>'+
+   '<label class="field wide">소개 (영문)<textarea data-k="de" data-id="'+h(s.id)+'">'+h(s.de||'')+'</textarea></label>'+
+   '<div class="field wide">사진'+(s.img?'<img class="aimg" src="'+h(s.img)+'" alt="">':'')+'<input type="file" accept="image/*" data-photo="'+h(s.id)+'" id="ph-'+h(s.id)+'" aria-label="사진 올리기">'+
+   (s.img?'<button class="btn ghost" type="button" data-act="rmimg" data-id="'+h(s.id)+'" style="justify-self:start">사진 삭제</button>':'')+'</div></div>'+
+   '<div class="btns" style="margin-top:0"><button class="btn danger" type="button" data-act="del" data-id="'+h(s.id)+'">'+(confirmDel===s.id?'한 번 더 누르면 삭제됩니다':'이 점포 삭제')+'</button></div></div>';
+}
+function dirty(){return !!draft&&JSON.stringify(draft)!==baseJson;}
+function updSave(){
+  var el=document.getElementById('savetxt'),b=document.getElementById('savebtn');
+  if(!el||!b)return;
+  var d=dirty();el.textContent=d?'내려받지 않은 변경사항이 있습니다':'변경사항 없음';b.disabled=!d;
+}
+function drawQR(){
+  var box=document.getElementById('qrbox'),msg=document.getElementById('qrmsg');if(!box)return;
+  var u=(draft&&draft.siteUrl||'').trim();
+  if(!u){box.innerHTML='';if(msg)msg.textContent='주소를 입력하세요.';return;}
+  var s=qrSvg(u);
+  if(!s){box.innerHTML='';if(msg){msg.className='msg';msg.textContent='QR 생성 도구를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';}return;}
+  box.innerHTML=s;if(msg)msg.textContent='';
+}
+function qrMatrix(text){
+  if(typeof qrcode!=='function')return null;
+  try{var qr=qrcode(0,'M');qr.addData(text,'Byte');qr.make();var n=qr.getModuleCount(),m=[];
+    for(var y=0;y<n;y++){var row=[];for(var x=0;x<n;x++)row.push(qr.isDark(y,x));m.push(row);}return m;}catch(e){return null;}
+}
+function qrSvg(text){
+  var m=qrMatrix(text);if(!m)return '';
+  var n=m.length,pad=4,d='';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])d+='M'+(x+pad)+' '+(y+pad)+'h1v1h-1z';
+  var tot=n+pad*2;
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+tot+' '+tot+'" shape-rendering="crispEdges"><rect width="'+tot+'" height="'+tot+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+}
+function say(msg){
+  var el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true;},3200);
+}
+
+/* password */
+function hex2b(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;}
+function b2hex(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return ('0'+v.toString(16)).slice(-2);}).join('');}
+function derive(pw,saltHex,iter){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
+    return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex2b(saltHex),iterations:iter},k,256);
+  }).then(b2hex);
+}
+var failN=0;
+function login(pw){
+  var a=state.admin;var msg=document.getElementById('loginmsg');
+  if(!window.crypto||!crypto.subtle){msg.textContent='이 브라우저에서는 비밀번호 확인을 할 수 없습니다.';return;}
+  msg.className='msg';msg.textContent='확인 중…';
+  derive(pw,a.salt,a.iter).then(function(hx){
+    if(hx===a.hash){unlocked=true;failN=0;try{sessionStorage.setItem('cm-unlock','1');}catch(e){}render();}
+    else{failN++;setTimeout(function(){msg.textContent='비밀번호가 맞지 않습니다.';var p=document.getElementById('pw');if(p){p.value='';p.focus();}},Math.min(failN,5)*600);}
+  },function(){msg.textContent='비밀번호를 확인하지 못했습니다.';});
+}
+function setPw(){
+  var p1=document.getElementById('np1').value,p2=document.getElementById('np2').value,m=document.getElementById('pwmsg');
+  m.className='msg';
+  if(p1.length<8){m.textContent='비밀번호는 8자 이상이어야 합니다.';return;}
+  if(p1!==p2){m.textContent='두 비밀번호가 같지 않습니다.';return;}
+  if(!window.crypto||!crypto.subtle){m.textContent='이 브라우저에서는 변경할 수 없습니다.';return;}
+  var salt=b2hex(crypto.getRandomValues(new Uint8Array(16))),iter=state.admin.iter||100000;
+  derive(p1,salt,iter).then(function(hx){
+    draft.admin={salt:salt,hash:hx,iter:iter};
+    document.getElementById('np1').value='';document.getElementById('np2').value='';
+    m.className='msg ok';m.textContent='새 비밀번호를 적용했습니다. 수정본 파일 받기를 눌러야 확정됩니다.';updSave();
+  });
+}
+
+/* publish */
+function buildDoc(st){
+  var css=document.getElementById('appcss').textContent, js=document.getElementById('appjs').textContent;
+  var json=JSON.stringify(st).replace(/</g,'\\u003c');
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style>'+
+    HEAD+'<style id="appcss">'+css+'</style></head><body><div id="app"></div><div class="toast" id="toast" hidden role="status"></div>'+LIB+
+    '<script type="application/json" id="data">'+json+'<\/script><script id="appjs">'+js+'<\/script></body></html>';
+}
+function saveFile(name,data,type){
+  var blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+}
+function save(){
+  if(!dirty())return;
+  draft.updated=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}).replace(/-/g,'.');
+  saveFile('index.html',buildDoc(draft),'text/html');
+  say('수정본 index.html을 내려받았습니다. 호스팅의 기존 파일을 이 파일로 교체해 주세요.');
+}
+function qrPng(){
+  var u=(draft.siteUrl||'').trim(),m=qrMatrix(u);if(!m){say('QR을 만들 수 없습니다.');return;}
+  var n=m.length,pad=4,sc=16,sz=(n+pad*2)*sc,cv=document.createElement('canvas');cv.width=cv.height=sz;
+  var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,sz,sz);cx.fillStyle='#000';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])cx.fillRect((x+pad)*sc,(y+pad)*sc,sc,sc);
+  cv.toBlob(function(b){if(b)saveFile('centum-hotel-mall-qr.png',b);});
+}
+
+/* ---------- render + events ---------- */
+function render(){
+  var r=parse();document.documentElement.lang=lang;
+  var html=r.n==='home'?pHome():r.n==='floors'?pFloors():r.n==='cats'?pCats():r.n==='store'?pStore(r.id):r.n==='admin'?pAdmin():pList(r);
+  app.innerHTML=html;document.body.classList.toggle('is-home',r.n==='home');
+  if(r.n==='admin'&&unlocked){updSave();drawQR();}
+}
+window.addEventListener('hashchange',function(){editing=null;confirmDel=null;render();window.scrollTo(0,0);});
+app.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act],[data-lang]');if(!el)return;
+  if(el.dataset.lang){lang=el.dataset.lang;try{localStorage.setItem('cm-lang',lang);}catch(x){}render();return;}
+  var a=el.dataset.act,id=el.dataset.id;
+  if(a==='back'){if(history.length>1)history.back();else location.hash='#home';}
+  else if(a==='copy'){
+    var v=el.dataset.v;
+    try{navigator.clipboard.writeText(v).then(function(){say(t().copied);},function(){say(v);});}catch(x){say(v);}
+  }
+  else if(a==='edit'){editing=editing===id?null:id;confirmDel=null;render();}
+  else if(a==='add'){var nid='s'+Date.now().toString(36);draft.stores.push({id:nid,ko:'새 점포',en:'',f:'1F',u:'',c:'service',h:'',p:'',dk:'',de:''});editing=nid;render();}
+  else if(a==='del'){if(confirmDel===id){draft.stores=draft.stores.filter(function(s){return s.id!==id;});editing=null;confirmDel=null;}else confirmDel=id;render();}
+  else if(a==='lock'){unlocked=false;draft=null;editing=null;try{sessionStorage.removeItem('cm-unlock');}catch(x){}render();}
+  else if(a==='rmimg'){for(var i=0;i<draft.stores.length;i++)if(draft.stores[i].id===id)draft.stores[i].img='';render();}
+  else if(a==='setpw')setPw();
+  else if(a==='save')save();
+  else if(a==='qrsvg'){var s=qrSvg((draft.siteUrl||'').trim());if(s)saveFile('centum-hotel-mall-qr.svg',s,'image/svg+xml');else say('QR을 만들 수 없습니다.');}
+  else if(a==='qrpng')qrPng();
+});
+app.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='homesearch'){q=document.getElementById('hq').value;location.hash='#all';}
+  else if(e.target.id==='loginform'){login(document.getElementById('pw').value);}
+});
+function shrink(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var mx=900,k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),hh=Math.round(im.naturalHeight*k);
+      var cv=document.createElement('canvas');cv.width=w;cv.height=hh;cv.getContext('2d').drawImage(im,0,0,w,hh);
+      URL.revokeObjectURL(u);cv.toBlob(function(b){b?res(b):rej({code:'bad'});},'image/jpeg',0.78);
+    };
+    im.onerror=function(){URL.revokeObjectURL(u);rej({code:'bad'});};
+    im.src=u;
+  });
+}
+function upload(el){
+  var f=el.files&&el.files[0];if(!f)return;var id=el.dataset.photo;
+  say('사진을 처리하는 중…');
+  shrink(f).then(function(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result);};r.onerror=rej;r.readAsDataURL(blob);});}).then(function(url){
+    for(var i=0;i<draft.stores.length;i++)if(draft.stores[i].id===id)draft.stores[i].img=url;
+    render();say('사진을 추가했습니다. 아래 수정본 파일 받기를 눌러 저장하세요.');
+  }).catch(function(){say('사진을 읽지 못했습니다. 다른 파일을 선택하세요.');});
+}
+function onEdit(e){
+  var el=e.target;
+  if(el.dataset&&el.dataset.photo){upload(el);return;}
+  if(el.id==='lq'){q=el.value;var r=parse();document.getElementById('results').innerHTML=results(r);return;}
+  if(el.dataset&&el.dataset.site){draft.siteUrl=el.value;drawQR();updSave();return;}
+  if(el.dataset&&el.dataset.k&&draft){
+    for(var i=0;i<draft.stores.length;i++)if(draft.stores[i].id===el.dataset.id){draft.stores[i][el.dataset.k]=el.value;break;}
+    updSave();
+  }
+}
+app.addEventListener('input',onEdit);
+app.addEventListener('change',onEdit);
+window.addEventListener('beforeunload',function(e){if(dirty()){e.preventDefault();e.returnValue='';}});
+render();
+// Supabase live data connection. Existing public layout, hash routes and QR URL remain unchanged.
+var CENTUM_SUPABASE_URL='https://ntlolbpthhzxcgwwlpxy.supabase.co';
+var CENTUM_SUPABASE_KEY='sb_publishable_yRPFoBg7M08gpCoRcGQBNQ_6EYoSy9v';
+var centumSB=null;
+function fromDb(row){return {id:row.id,ko:row.name_ko||'',en:row.name_en||'',f:row.floor||'1F',u:row.room||'',c:row.category||'service',h:row.hours||'',p:row.phone||'',dk:row.description_ko||'',de:row.description_en||'',img:row.image_url||''};}
+function applyCentumSettings(x){if(!x)return;var th=x.theme||{};if(th.background)document.documentElement.style.setProperty('--ink',th.background);if(th.accent){document.documentElement.style.setProperty('--gold',th.accent);document.documentElement.style.setProperty('--gold2',th.accent);}if(th.text)document.documentElement.style.setProperty('--on-dark',th.text);if(th.font)document.documentElement.style.setProperty('--sans',JSON.stringify(th.font)+',sans-serif');if(x.headline){var sub=document.querySelector('.home .sub');if(sub)sub.textContent=x.headline;}if(x.subtitle){var tag=document.querySelector('.home .tag');if(tag)tag.textContent=x.subtitle;}}
+async function refreshCentumStores(){if(!centumSB)return;var res=await centumSB.from('stores').select('*').order('sort_order');if(res.error){console.warn('Centum stores load:',res.error.message);return;}if(res.data&&res.data.length){state.stores=res.data.map(fromDb);render();}var cfg=await centumSB.from('site_settings').select('settings').eq('id',1).maybeSingle();if(!cfg.error&&cfg.data)applyCentumSettings(cfg.data.settings);}
+try{if(window.supabase&&window.supabase.createClient){centumSB=window.supabase.createClient(CENTUM_SUPABASE_URL,CENTUM_SUPABASE_KEY);refreshCentumStores();centumSB.channel('centum-public-live').on('postgres_changes',{event:'*',schema:'public',table:'stores'},refreshCentumStores).on('postgres_changes',{event:'*',schema:'public',table:'site_settings'},refreshCentumStores).subscribe();}}catch(err){console.warn('Supabase initialization failed:',err);}
+})();
+</script></body></html>
